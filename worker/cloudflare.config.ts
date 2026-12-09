@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { bindings, defineConfig, exports, triggers } from 'cf/config'
 import { installation } from '../scripts/installation.ts'
 
@@ -16,7 +17,7 @@ export default defineConfig({
     assets: { runWorkerFirst: site.assets.run_worker_first },
     env: {
       ...Object.fromEntries(Object.entries(site.vars).map(([key, value]) => [key, bindings.text(value)])),
-      ...(process.env.VELLUM_BUILD_SHA ? { BUILD_SHA: bindings.text(process.env.VELLUM_BUILD_SHA) } : {}),
+      BUILD_SHA: bindings.text(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: new URL('.', import.meta.url), encoding: 'utf8' }).trim()),
       ...Object.fromEntries(site.kv_namespaces.map(kv => [kv.binding, bindings.kv({ id: kv.id })])),
       ...Object.fromEntries(site.d1_databases.map(db => [db.binding, bindings.d1({ name: db.database_name, id: db.database_id })])),
       ...Object.fromEntries(site.analytics_engine_datasets.map(ds => [ds.binding, bindings.analyticsEngineDataset({ name: ds.dataset })])),
