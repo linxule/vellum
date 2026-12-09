@@ -8,10 +8,10 @@
     "deploy": "bun ../scripts/deploy.ts",
     "test": "bun test tests/",
     "test:watch": "bun test tests/ --watch",
-    "migrate": "bun ../scripts/migrate.ts --local",
+    "migrate": "bun ../scripts/migrate.ts",
     "migrate:local": "bun ../scripts/migrate.ts --local",
     "tail": "cf observability tail --worker vellum",
-    "migrate:remote": "bun ../scripts/migrate.ts"
+    "migrate:remote": "bun ../scripts/migrate.ts --remote"
   },
   "dependencies": {
     "zod": "^4.6.7"
