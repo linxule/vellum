@@ -64,7 +64,7 @@ column `0007` created):
 ```bash
 cd worker
 bun run migrate:local   # dry-run against local D1 first — verify no errors
-bun run migrate         # wrangler d1 migrations apply vellum (applies every unapplied 0001..0015 migration)
+bun run migrate:remote  # cf d1 migrations apply <installation DB id> (applies every unapplied 0001..0015 migration)
 ```
 
 | Migration | Adds |
@@ -116,8 +116,8 @@ gitignored):
 cd /Users/xulelin/Documents/Apps/mcp/vellum
 bun run verify   # root tsc + loom/script tests + ext-app build + worker tests + worker/app tsc + renderer build — MUST be green
 cd worker
-bun run migrate  # §2 — before the code deploy, so new columns/tables exist when the new code runs
-bun run deploy   # predeploy rebuilds renderer + ext-app automatically, then wrangler deploy
+bun run migrate:remote  # §2 — before the code deploy, so new columns/tables exist when the new code runs
+bun run deploy   # predeploy rebuilds renderer + ext-app automatically, then cf deploy
 ```
 
 `bun run deploy` from the repo root (not `worker/`) delegates to the same `cd worker && bun run deploy`.
@@ -128,7 +128,7 @@ bun run deploy   # predeploy rebuilds renderer + ext-app automatically, then wra
 - `HEAD` does not contain `origin/main` (deploying it would roll production back);
 - `HEAD` is on no remote branch (production would run code GitHub does not have).
 
-It then runs `predeploy` and `wrangler deploy --message "<version> <short sha> <subject>"`, so `wrangler deployments list` names the commit behind every deploy. Extra arguments pass through to wrangler. Do not call `wrangler deploy` directly. `DEPLOY_FORCE=1` overrides the guard for a real emergency and marks the deploy message `[forced, tree not clean]`.
+It then runs `predeploy` and `cf deploy --message "<version> <short sha> <subject>"`, so `wrangler deployments list` names the commit behind every deploy. Extra arguments pass through to wrangler. Do not call `wrangler deploy` directly. `DEPLOY_FORCE=1` overrides the guard for a real emergency and marks the deploy message `[forced, tree not clean]`.
 
 Why: the 2026-09-30 deploy came from a checkout nine commits behind `origin/main` with uncommitted changes. It rolled 0.2.1 back to 0.2.0 unnoticed for seven weeks.
 

@@ -12,3 +12,4 @@ wrangler.jsonc
 
 # Self-hosted Strudel (overrides root lib/ ignore)
 !worker/public/lib/
+.cloudflare/

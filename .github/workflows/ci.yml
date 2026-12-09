@@ -32,3 +32,10 @@ jobs:
           (cd app && bun audit --ignore=GHSA-fc5q-39xc-vjpf)
           (cd worker && bun audit)
       - run: bun run verify
+      - name: Build the Cloudflare release from the public installation template
+        working-directory: worker
+        run: |
+          sed -e 's/<your-d1-database-id>/00000000-0000-4000-8000-000000000001/' \
+              -e 's/<your-kv-namespace-id>/00000000000000000000000000000001/' wrangler.jsonc.example > wrangler.jsonc
+          bun run predeploy
+          bunx cf deploy --dry-run

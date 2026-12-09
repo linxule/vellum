@@ -1,3 +1,4 @@
+// Installation settings consumed by the cf configuration and guarded release script.
 // Sanitized template — copy to worker/wrangler.jsonc (gitignored) and fill in your own resource IDs.
 //   bunx wrangler d1 create vellum          → database_id
 //   bunx wrangler kv namespace create KV    → id
