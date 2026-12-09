@@ -142,7 +142,6 @@ if (import.meta.main) {
   const extra = process.argv.slice(2)
   const labelled = extra.some(arg => arg === '--message' || arg.startsWith('--message=')) ? extra : ['--message', message, ...extra]
   // The worker serves this as X-Vellum-Build so the daily watch can tell which commit is live.
-  process.env.VELLUM_BUILD_SHA = (await git('rev-parse', 'HEAD')).out
   console.log(`\nDeploying ${message}\n`)
   await run(['bunx', 'cf', 'deploy', '--no-provision', ...labelled], worker)
 }

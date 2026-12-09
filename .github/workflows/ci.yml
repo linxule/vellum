@@ -39,3 +39,4 @@ jobs:
               -e 's/<your-kv-namespace-id>/00000000000000000000000000000001/' wrangler.jsonc.example > wrangler.jsonc
           bun run predeploy
           bunx cf deploy --dry-run
+          bun -e 'const cfg = await Bun.file(".cloudflare/output/v1/workers/default/worker.config.json").json(); if (cfg.env.BUILD_SHA.value !== process.env.GITHUB_SHA) throw Error("Build SHA mismatch")'
