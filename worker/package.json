@@ -17,10 +17,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261118.1",
-    "cf": "^1.0.0",
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "cf": "^1.1.0",
     "typescript": "^7.0.2",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.173.1"
   },
   "packageManager": "bun@1.3.14",
   "type": "module"
